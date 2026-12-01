@@ -1,0 +1,40 @@
+# Mary Balemba · Robotics Coursework Portfolio
+
+**Houston Community College**  
+Robotic Operating & Autonomous Systems & Platforms
+
+This is my individual portfolio for the course. I used the SunFounder PiDog to connect the work I did on hardware, sensors, Python, and robot movement. The lab work was done with Group Three, which included Kim and Camila.
+
+## View the portfolio
+
+Open [index.html](index.html) in a browser after downloading the repository. The site is static and needs no API credentials, server, or Raspberry Pi to open.
+
+## Coursework
+
+| Assignment | What I worked on |
+| --- | --- |
+| [Robotics glossary](robotics-glossary.pdf) | Defined 26 terms, with examples and diagrams covering perception, movement, control, and autonomy. |
+| [PiDog sensor one-pager](pidog-sensors.pdf) | Connected five sensor inputs to PiDog's decisions and its servo, light, and sound responses. Discussed semi-autonomy and basic testing precautions. |
+| [Raspberry Pi 5 hardware](index.html#hardware) | Explained the Pi 5 processor, camera interfaces, GPIO, Robot HAT, connectivity, power, and cooling using PiDog V2 as an example. |
+
+## Lab journal
+
+| Lab | Focus | Work and takeaways |
+| --- | --- | --- |
+| 1 | Hardware and software | Helped prepare the OS and robotics libraries. The group verified setup and sound playback. |
+| 3 | Motion and action control | Practiced wake, sit, stand, tail movement, and basic actions. Observed timing between commands. |
+| 4 | Sensors, lights, and interactive shell | Examined how to test sensor input and light or audio output one piece at a time. |
+| 5 | Sensor-driven behavior and remote control, part 1 | Worked through an obstacle stop threshold and how to map remote commands to actions. |
+| 6 | Remote control, part 2 — web apps | Studied browser-to-robot commands, feedback, and what should happen if the connection drops. |
+| 10 | Autonomous navigation and multi-sensor fusion | Described a design using distance, camera input, and orientation, with a stop condition for missing or conflicting readings. |
+
+## My part in the group work
+
+I helped set up the PiDog software, tested speaker output, and practiced the robot's basic movements with the group. Those separate tests gave us a way to track down problems. I treated camera-based greeting and following, voice requests with Ollama, and autonomous navigation as designs that need individual tests before I could call them finished. Our group planned to pair with another team during finals.
+
+The robot image on the site is a platform illustration. The linked coursework PDFs and the lab journal document my work.
+
+## References
+
+- [SunFounder PiDog documentation](https://docs.sunfounder.com/projects/pidog/en/latest/)
+- [Raspberry Pi 5 specifications](https://www.raspberrypi.com/products/raspberry-pi-5/)
