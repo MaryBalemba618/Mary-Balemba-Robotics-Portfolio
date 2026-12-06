@@ -74,16 +74,18 @@
           <a href="pidog-lab-demo-muted.mp4">Download the silent lab recording</a>
         </video>
       </div>
+      <p><a href="pidog-lab-demo-muted.mp4" download>Download the classroom MP4</a></p>
     </section>
     <section class="section shell" id="course-process" aria-labelledby="course-process-title">
       <div class="section-head"><h2 id="course-process-title">Course walkthrough</h2><p>How I went from assembling PiDog to testing how two robots could respond to one another.</p></div>
+      <p>The SunFounder video shows the build and software setup. Each course lab builds on the hardware shown in the linked chapter.</p>
       <ol>
-        <li><a href="#lab-1">Lab 1 · Assemble and set up.</a> Fit the chassis and servos, route the wiring, prepare Raspberry Pi OS, and check sound as a first output.</li>
-        <li><a href="#lab-3">Lab 3 · Test one action at a time.</a> Run wake, stand, sit, and tail movement commands. Watch the robot settle before starting the next command.</li>
-        <li><a href="#lab-4">Lab 4 · Connect signals to responses.</a> Use the Python shell to inspect sensor readings and connect a reading to light or sound feedback.</li>
-        <li><a href="#lab-5">Lab 5 · Add sensor rules.</a> Use repeated distance readings to decide when to stop. Check values near the cutoff and include a remote stop command.</li>
-        <li><a href="#lab-6">Lab 6 · Connect a web control.</a> Follow a command from the interface over Wi-Fi to the robot, then use feedback to check whether the action ran.</li>
-        <li><a href="#lab-10">Lab 10 · Plan a response using several sensors.</a> Use distance, camera, and orientation readings together. Stop and reassess when a needed reading is missing or the readings disagree.</li>
+        <li><strong><a href="#lab-1">Lab 1 · Hardware and software</a></strong> · <a href="https://youtu.be/nF2B75uMxYI?t=55">YouTube 00:55</a>. Set up the Raspberry Pi and Robot HAT, assemble the chassis, then use the software setup chapter at 22:32 to connect the hardware to Raspberry Pi OS and the PiDog libraries. Verify the speaker with a sound test.</li>
+        <li><strong><a href="#lab-3">Lab 3 · Motion and action control</a></strong> · <a href="https://youtu.be/nF2B75uMxYI?t=653">YouTube 10:53</a>. Use the servo connections chapter to trace a motion command to a wired joint. In the lab, run wake, stand, sit, and tail actions one at a time and check that each action finishes before starting the next.</li>
+        <li><strong><a href="#lab-4">Lab 4 · Sensors, lights, and the Python shell</a></strong> · <a href="https://youtu.be/nF2B75uMxYI?t=760">YouTube 12:40</a>. Locate the RGB board and IMU, then use the interactive shell to read an input and verify a visible or audible response. The camera, ultrasonic module, and touch switch are shown later in the assembly tutorial.</li>
+        <li><strong><a href="#lab-5">Lab 5 · Sensor-driven behavior and remote control</a></strong> · <a href="https://youtu.be/nF2B75uMxYI?t=1186">YouTube 19:46</a>. Use the ultrasonic module to connect a distance reading to a stop rule. Test distances near the cutoff, then map remote controls to actions and verify that a stop command takes effect.</li>
+        <li><strong><a href="#lab-6">Lab 6 · Web-based remote control</a></strong> · <a href="https://youtu.be/nF2B75uMxYI?t=1352">YouTube 22:32</a>. Start from a working software setup. In the web-control lab, trace a command from the browser over Wi-Fi to the robot, check the action and feedback, and review what happens if the connection drops.</li>
+        <li><strong><a href="#lab-10">Lab 10 · Autonomous navigation and sensor fusion</a></strong> · <a href="https://youtu.be/nF2B75uMxYI?t=1149">YouTube 19:09</a>. Use the camera and ultrasonic chapters alongside the IMU chapter at 12:40. In the lab design, combine target direction, obstacle distance, and orientation to decide when to move or stop.</li>
       </ol>
       <p><a href="https://youtu.be/nF2B75uMxYI">SunFounder PiDog V2 assembly tutorial</a> · <a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/play_with_python.html">PiDog Python examples</a> · <a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/py_12_app_control.html">Remote control reference</a></p>
     </section>
@@ -96,6 +98,7 @@
         <a href="pidog-two-robot-final-demo.mp4">Download the two-robot final demo</a>
       </video>
       <p><a class="text-link" href="https://houcomcol-my.sharepoint.com/:v:/r/personal/w1419143_student_hccs_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw1419143%5Fstudent%5Fhccs%5Fedu%2FDocuments%2Fngocbaokim%2Enguyen%2C%20camila%2Eferreiradasilva%2C%20marynyando%2Ebalemba%2C%20peter%2Efasipe%2C%20grace%2Enkazi%2C%20king%2Eowusu%2C%20John%20Nguyen%2EMOV&amp;share=cQpjgw5T429hQLQZgGfvmOFgEgUDVlCQqvXMvoTIHTb5hDCLsA">Watch the two-robot final demo on SharePoint</a> (HCC sign-in required)</p>
+      <p><a href="pidog-two-robot-final-demo.mp4" download>Download the final demo MP4 with audio</a> · <a href="final-lab/Open-Me.html">Browse the final lab documents and code</a></p>
       <p><a class="text-link" href="pidog-final-lab-handoff.zip">Download the final lab handoff and Python example (ZIP)</a></p>
     </section>
     <section class="section shell" id="reflection" aria-labelledby="reflection-title">

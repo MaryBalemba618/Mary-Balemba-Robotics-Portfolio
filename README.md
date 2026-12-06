@@ -7,7 +7,7 @@ This is my individual portfolio for the course. I used the SunFounder PiDog to c
 
 ## Portfolio pages
 
-Open [index.html](index.html) in a browser after downloading the repository.
+For the interactive portfolio and embedded videos, [download the ZIP](https://github.com/MaryBalemba618/Robotics-Coursework-Portfolio/archive/refs/heads/main.zip), extract it, and open `index.html` in your browser. GitHub displays the HTML source in its file viewer.
 
 - [Portfolio home](index.html) · coursework and Raspberry Pi 5 hardware
 - [Lab journal and reflection](lab-journal.html) · six labs, build photos, a silent video, and my Group Three contributions
@@ -39,9 +39,10 @@ Open [index.html](index.html) in a browser after downloading the repository.
 
 ## Two-group final lab
 
-- [Course walkthrough](lab-journal.html#course-process) · the process from PiDog assembly through Lab 10
-- [Final lab](lab-journal.html#final-demo) · the two-robot command sequence and simulation results
-- [Two-robot final demo video](pidog-two-robot-final-demo.mp4) · MP4 with original audio
+- [Course walkthrough](COURSE_WALKTHROUGH.md) · six lab descriptions with timestamped YouTube chapters
+- [Final lab files](final-lab/) · browse the briefs, command contract, test plan, validation, and Python code individually
+- [Download the two-robot final demo](https://github.com/MaryBalemba618/Robotics-Coursework-Portfolio/raw/refs/heads/main/pidog-two-robot-final-demo.mp4) · 3:33 MP4 with original audio
+- [Download the classroom demo](https://github.com/MaryBalemba618/Robotics-Coursework-Portfolio/raw/refs/heads/main/pidog-lab-demo-muted.mp4) · silent MP4
 - [SharePoint copy](https://houcomcol-my.sharepoint.com/:v:/r/personal/w1419143_student_hccs_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw1419143%5Fstudent%5Fhccs%5Fedu%2FDocuments%2Fngocbaokim%2Enguyen%2C%20camila%2Eferreiradasilva%2C%20marynyando%2Ebalemba%2C%20peter%2Efasipe%2C%20grace%2Enkazi%2C%20king%2Eowusu%2C%20John%20Nguyen%2EMOV&share=cQpjgw5T429hQLQZgGfvmOFgEgUDVlCQqvXMvoTIHTb5hDCLsA) · HCC SharePoint recording
 - [Final lab handoff (ZIP)](pidog-final-lab-handoff.zip) · overview, roles, interface contract, test plan, validation notes, and runnable Python example
 
