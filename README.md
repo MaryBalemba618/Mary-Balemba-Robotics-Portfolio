@@ -33,6 +33,10 @@ Open [index.html](index.html) in a browser after downloading the repository.
 | 6 | Remote control, part 2 — web apps | Studied browser-to-robot commands, feedback, and what should happen if the connection drops. |
 | 10 | Autonomous navigation and multi-sensor fusion | Described a design using distance, camera input, and orientation, with a stop condition for missing or conflicting readings. |
 
+## Group Three midterm
+
+[Group Three midterm report (Word)](group-3-midterm-report.docx) documents our Python practice with standing, sitting, lying down, barking, tail wagging, and PiDog’s built-in face-tracking and patrol routines.
+
 ## My part in the group work
 
 I helped set up the PiDog software, tested speaker output, and practiced the robot's basic movements with the group. Those separate tests gave us a way to track down problems. I treated camera-based greeting and following, voice requests with Ollama, and autonomous navigation as designs that need individual tests before I could call them finished. Our group planned to pair with another team during finals.
