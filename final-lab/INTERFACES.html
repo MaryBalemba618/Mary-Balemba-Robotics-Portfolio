@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interface contract v1.0 · PiDog team handoff</title><style>
+:root{color-scheme:light;--ink:#193044;--muted:#536778;--line:#dce4eb;--accent:#125e78}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:30px auto;padding:34px 42px 48px;background:white;border:1px solid var(--line);border-radius:14px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;font-size:15px}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#093e52}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.025em}h2{font-size:1.35rem;margin-top:32px}h3{font-size:1.1rem}p,li{max-width:82ch}li{margin:5px 0}pre{background:#102839;color:#e9f3f8;padding:20px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}p code,li code,td code{background:#edf3f7;padding:2px 4px;border-radius:3px}pre code{font-size:inherit}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}th,td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:11px 13px}th{background:#edf4f7}blockquote{border-left:4px solid #4596ae;background:#f1f7fa;padding:12px 20px;margin:20px 0}blockquote p{margin:5px 0}.lead{font-size:20px}.note{background:#eaf4f7;padding:16px 20px;border-radius:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{border:1px solid var(--line);padding:20px;border-radius:10px}.card h2{margin-top:0;font-size:1.15rem}.tag{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:13px;color:var(--muted)}details{margin:18px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){main{margin:0;padding:22px 18px;border:0;border-radius:0}h1{font-size:1.65rem}table{min-width:600px}}@media print{body{background:white;font-size:11pt}main{border:0;margin:0;padding:0;max-width:none}nav,.no-print{display:none}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:inherit}table{font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}details> *{display:block}}
+</style></head><body><main><nav aria-label="Main navigation"><a href="Open-Me.html">Start here</a><a href="SHARED_TECH_BRIEF.html">Shared brief</a><a href="INTERFACES.html">Interfaces</a><a href="CLASS_TEST_PLAN.html">Class tests</a><a href="CODE.html">Python example</a></nav><h1>Interface contract v1.0</h1>
+<p>This file is the source of truth for all contributors and their coding assistants. <code>example/contracts.py</code> expresses the local boundaries. Sample values and thresholds are development defaults, not validated hardware settings.</p>
+<h2>Local component interfaces</h2>
+<p>Use async methods so network and stop handling remain responsive. Existing blocking library calls need a controlled worker/adapter, not a blocked event loop. Cancelling an async task does not itself stop a servo thread: explicitly invoke the vendor stop API.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Signature</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vision</td>
+<td><code>observe(target_color) -&gt; VisionObservation</code></td>
+<td>Latest camera observation; no servo side effects</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>arm_listening() -&gt; None</code></td>
+<td>Clear old sound events and begin collecting before peer barks</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>sound_direction(timeout_s) -&gt; float or None</code></td>
+<td>Fresh captured bearing; 0 front, 90 right, 180 rear, 270 left</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>bark() -&gt; None</code></td>
+<td>Existing default bark; complete after playback/action finishes</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>orient(bearing_deg) -&gt; None</code></td>
+<td>One bounded head/body orientation using existing actions</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>distance() -&gt; DistanceObservation</code></td>
+<td>Centimeters, or None for an invalid/unavailable reading</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>step_forward() -&gt; None</code></td>
+<td>One configured short action, with local distance/stop monitoring</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>stop() -&gt; None</code></td>
+<td>Stop active motion and queued search actions; idempotent</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td><code>dance(play_music: bool) -&gt; None</code></td>
+<td>Invoke existing dance; exactly one dog plays existing music</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td><code>stop() -&gt; None</code></td>
+<td>Stop dance and playback through supported APIs; idempotent</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>VisionObservation</code>: found bool, x_norm float or None, area_fraction float, observed_at float.
+- x_norm: -1 left, 0 image center, +1 right, calculated from actual frame size.
+- area_fraction: detected bounding-box area divided by image area; not a distance estimate.
+- observed_at: local monotonic seconds of source frame capture, not time read from a cached dictionary.
+- found means a stable recent match under configured rules. Repeated reads of the same old frame do not count as multiple detections. If the camera API lacks frame timestamps, the adapter must establish freshness from frame delivery, or mark data unavailable.
+- On lost target, return found=False and x_norm=None. Color detection is not a confidence score or verified robot identity.</p>
+<p><code>DistanceObservation</code>: cm float or None, observed_at local monotonic seconds. Reject negative, nonfinite, stale, or otherwise invalid readings. Never interpret an invalid reading as clear space.</p>
+<p>Sound direction is source bearing in robot coordinates; head yaw uses the vendor's different sign/range convention. Person 2 owns the conversion and hardware checks. Do not pass a 0–359 bearing directly as a servo angle. Default bark classification is not part of the interface.</p>
+<p>Performance receives the existing shared robot handle through construction/injection; never creates a second Pidog. Neither vision nor the coordinator imports servo-control functions directly.</p>
+<h2>TCP wire format</h2>
+<p>UTF-8 newline-delimited JSON, one object per line. Maximum 4096 bytes including newline. TCP is a stream: buffer partial reads and handle multiple lines per read. Prefer <code>asyncio</code> streams with a size limit. Serialize concurrent sends with a lock.</p>
+<pre><code class="language-json">{&quot;version&quot;:1,&quot;encounter_id&quot;:&quot;demo-001&quot;,&quot;sender&quot;:&quot;A&quot;,&quot;seq&quot;:1,&quot;type&quot;:&quot;HELLO&quot;,&quot;payload&quot;:{}}
+</code></pre>
+<ul>
+<li>version: integer 1.</li>
+<li>encounter_id: operator-configured matching nonempty session string on both peers. Change for a fresh encounter; do not resume an old dance after reconnect.</li>
+<li>sender: configured A or B; reject your own ID and the wrong peer.</li>
+<li>seq: sender-local increasing positive integer. Deduplicate within an encounter; duplicate seq never reruns an action.</li>
+<li>type: one of the events below; reject unknown values.</li>
+<li>payload: object; validate event-specific fields, finite numbers, and allowed enum values.</li>
+<li>Sequence numbers and role/state checks are separate. A valid new sequence number cannot authorize an event in the wrong state.</li>
+<li>Local monotonic timestamps must not be compared across robots or used as shared start times.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Sender</th>
+<th>Required payload</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HELLO</td>
+<td>Both</td>
+<td><code>{}</code></td>
+<td>Match peer, session, version</td>
+</tr>
+<tr>
+<td>LISTEN_READY</td>
+<td>Searcher</td>
+<td><code>{"attempt":1}</code></td>
+<td>Detector is armed; caller may bark once for this attempt</td>
+</tr>
+<tr>
+<td>CALL_DONE</td>
+<td>Caller</td>
+<td><code>{"attempt":1}</code></td>
+<td>Bark playback finished; observation may already have occurred</td>
+</tr>
+<tr>
+<td>PARTNER_SEEN</td>
+<td>Both</td>
+<td><code>{"target":"B"}</code> or A</td>
+<td>Local vision confirmed the expected target</td>
+</tr>
+<tr>
+<td>ARRIVED</td>
+<td>Searcher</td>
+<td><code>{}</code></td>
+<td>Stopped at meeting distance with a fresh visual match</td>
+</tr>
+<tr>
+<td>READY_DANCE</td>
+<td>Both</td>
+<td><code>{}</code></td>
+<td>Stationary, visual confirmation, scripts loaded, space checked</td>
+</tr>
+<tr>
+<td>START_DANCE</td>
+<td>A</td>
+<td><code>{"start_at_unix_s":123.0}</code></td>
+<td>Proposed future start, after both ready</td>
+</tr>
+<tr>
+<td>START_ACK</td>
+<td>B</td>
+<td><code>{}</code></td>
+<td>Schedule accepted with sufficient remaining lead time</td>
+</tr>
+<tr>
+<td>DANCE_FINISHED</td>
+<td>Both</td>
+<td><code>{}</code></td>
+<td>Own dance completed</td>
+</tr>
+<tr>
+<td>HEARTBEAT</td>
+<td>Both</td>
+<td><code>{}</code></td>
+<td>Liveness signal; does not change encounter state</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>Either</td>
+<td><code>{"reason":"blocked"}</code></td>
+<td>Abort current encounter; stop active actions/music</td>
+</tr>
+</tbody>
+</table></div>
+<p>Attempt is a positive integer bounded by configured search limit. CALL_DONE must match the currently armed attempt. Target must match configured partner. Accept START_DANCE once, only from A, only after both readiness confirmations. DANCE_FINISHED is accepted only after a start.</p>
+<h2>State and recovery rules</h2>
+<p>CONNECTING → CALLING/SEARCHING → APPROACHING → READY → SCHEDULED → DANCING → FINISHED.
+Any active state may transition to STOPPED due to disconnect, liveness timeout, invalid sensor input, blocked path, exhausted search budget, received STOP, or operator cancellation. STOP must be handled even while a motion/dance function is running. Do not block message reading behind action completion.</p>
+<p>Only the searching dog walks. Caller remains stationary except bounded orientation. Each new forward step needs fresh range data and either fresh visual steering or a fresh direction from the active call. Maximum attempts, per-action duration, total search time, and lost-target time are bounded configuration.</p>
+<p>Vision loss during approach stops forward motion and triggers reacquisition. Once both have arrived and begun the dance, visual loss alone is expected and does not restart searching. Network loss still aborts. Ultrasonic monitoring needs phase-aware interpretation; nearby dance poses must not trigger an automatic approach routine.</p>
+<p>Send HEARTBEAT every 1 second; abort if no valid peer message arrives for 5 seconds (initial defaults). On disconnect/EOF, abort immediately when observed. Reconnect with bounded retries, but require explicit fresh encounter/reset and new recognition/readiness; no queued action replay. Reconnection is a Person 1 deliverable, not implemented by the teaching example.</p>
+<h2>Dance timing</h2>
+<p>For the hardware implementation, confirm both Pi system clocks are synchronized; A proposes a UTC Unix start time at least 3 seconds ahead. B rejects expired/too-soon schedules. A aborts if START_ACK has not arrived at least 1 second before start. Both continue liveness checks. A sends STOP on failed acknowledgment. Distributed failure can still produce a brief unmatched start; do not promise frame-accurate synchronization.</p>
+<p>Measure start skew during integration; agree an acceptable tolerance for the existing choreography. If clocks cannot be verified, explicitly switch to immediate message-triggered starts and label synchronization approximate. Do not substitute independent “start in two seconds” timers and claim identical start times.</p>
+<h2>Skeleton versus final implementation</h2>
+<p>The example validates framing, message envelopes, peer/session/sequence checks and a small fixed exchange. It demonstrates normal, blocked, missing-target, and closed-connection cases. It does not implement every event/state rule above, continuous monitoring, retry policy, clock checks, or hardware. Person 1 completes communications. The unassigned coordinator/integration owner completes the production coordinator; Persons 2/3 implement motion and vision, and the separately assigned dance/music owner implements Performance. Keep test fakes available.</p><footer>PiDog team handoff · November 9, 2026 · Interface v1.0 · Local, offline documents. Hardware validation remains outstanding.</footer></main></body></html>

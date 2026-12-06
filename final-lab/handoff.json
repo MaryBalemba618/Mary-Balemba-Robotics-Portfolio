@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "package": "pidog-team-handoff",
+  "interface_version": "1.0",
+  "prepared_date": "2026-11-09",
+  "agent_entry": "ASSISTANT_INSTRUCTIONS.txt",
+  "human_entry": "../Open Me.html",
+  "canonical_sources": "Markdown and Python in agent-project/; browser copies in ../documents/",
+  "read_order": [
+    "ASSISTANT_INSTRUCTIONS.txt",
+    "SHARED_TECH_BRIEF.md",
+    "INTERFACES.md",
+    "VALIDATION.md",
+    "assigned role brief",
+    "example/contracts.py",
+    "example/README.md"
+  ],
+  "role_selection": {
+    "required": true,
+    "if_missing": "Ask for the assigned workstream; do not infer ownership from code authorship or implementation examples."
+  },
+  "roles": {
+    "person_1": {
+      "name": "Communications",
+      "brief": "briefs/PERSON_1_COMMUNICATION.md",
+      "owns": [
+        "TCP transport",
+        "protocol validation",
+        "message delivery",
+        "connection configuration",
+        "heartbeat/reconnection",
+        "standalone network tests"
+      ],
+      "collaborators": "Fake Motion, Vision and Performance",
+      "assigned_to": "John",
+      "excludes": [
+        "coordinator/integration implementation",
+        "dance/music adaptation",
+        "dance/music testing"
+      ]
+    },
+    "person_2": {
+      "name": "Sound and movement",
+      "brief": "briefs/PERSON_2_SOUND_MOVEMENT.md",
+      "owns": [
+        "Motion adapter",
+        "default bark",
+        "sound direction",
+        "all servo commands",
+        "distance",
+        "obstacle stop"
+      ],
+      "collaborators": "Fake camera events and caller handshake"
+    },
+    "person_3": {
+      "name": "Vision",
+      "brief": "briefs/PERSON_3_VISION.md",
+      "owns": [
+        "Vision adapter",
+        "vilib color detection",
+        "fresh observations",
+        "camera-only tests"
+      ],
+      "collaborators": "Recorded/synthetic camera observations; no motion or TCP required"
+    },
+    "coordinator": {
+      "name": "Coordinator and integration",
+      "assigned_to": null,
+      "brief": "briefs/TASK_COORDINATOR.md",
+      "owns": [
+        "state machine",
+        "component integration",
+        "dance start scheduling",
+        "system tests"
+      ],
+      "status": "unassigned"
+    },
+    "dance_music": {
+      "name": "Dance and music",
+      "assigned_to": null,
+      "brief": "briefs/TASK_DANCE_MUSIC.md",
+      "owns": [
+        "existing dance/music adapter",
+        "performance tests",
+        "audio assets and motion envelope"
+      ],
+      "status": "unassigned"
+    }
+  },
+  "interfaces": {
+    "contract": "INTERFACES.md",
+    "python": "example/contracts.py",
+    "change_policy": "Agree shared-interface changes before adopting; preserve other owners components"
+  },
+  "runtime": {
+    "baseline": "Python >=3.10, standard library only",
+    "hardware": "Verify installed SunFounder pidog, robot-hat and vilib APIs before adaptation"
+  },
+  "commands": {
+    "tests": "python3 -m unittest discover -s example -p 'test_*.py' -v",
+    "normal": "python3 example/demo.py",
+    "blocked": "python3 example/demo.py --scenario blocked",
+    "not_found": "python3 example/demo.py --scenario not-found",
+    "disconnect": "python3 example/demo.py --scenario disconnect"
+  },
+  "status": {
+    "baseline_tests_passed": 9,
+    "real_loopback_tcp": true,
+    "sensors": "fake",
+    "movement": "fake",
+    "dance_and_music": "placeholders; actual user files not supplied",
+    "hardware_verified": false,
+    "production_ready": false
+  },
+  "missing_inputs": [
+    "existing class scripts",
+    "existing dance/music source and assets",
+    "installed versions",
+    "classroom network settings",
+    "patch colors and placement",
+    "hardware-tested movement/distance thresholds",
+    "dance timing and clearance"
+  ],
+  "class_plan": "CLASS_TEST_PLAN.md",
+  "guardrails": [
+    "Reuse SunFounder implementations first",
+    "No unique-bark classifier",
+    "No hardware initialization in imports or fake tests",
+    "One Pidog instance and servo owner per physical dog",
+    "Never claim simulated checks validate hardware"
+  ],
+  "working_directory": "agent-project (run commands from this directory)",
+  "assignment_policy": "Only John communications is confirmed. Other owners need explicit assignment. Supplying old code does not imply implementation ownership.",
+  "dance_music_code_source": "John can provide old code to its assigned owner; he is not the assigned adapter/integration owner.",
+  "assistant_compatibility": {
+    "vendor_neutral": true,
+    "automatic_instruction_loading_required": false,
+    "entry_format": "plain text",
+    "no_file_access": "Paste instructions, shared brief, interface contract, assigned task brief and relevant source",
+    "no_execution": "Prepare proposed files/patches and test commands; do not claim tests ran"
+  }
+}

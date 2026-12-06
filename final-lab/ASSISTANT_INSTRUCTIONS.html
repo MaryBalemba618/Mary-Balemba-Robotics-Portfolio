@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent entry point — PiDog team handoff · PiDog team handoff</title><style>
+:root{color-scheme:light;--ink:#193044;--muted:#536778;--line:#dce4eb;--accent:#125e78}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:30px auto;padding:34px 42px 48px;background:white;border:1px solid var(--line);border-radius:14px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;font-size:15px}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#093e52}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.025em}h2{font-size:1.35rem;margin-top:32px}h3{font-size:1.1rem}p,li{max-width:82ch}li{margin:5px 0}pre{background:#102839;color:#e9f3f8;padding:20px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}p code,li code,td code{background:#edf3f7;padding:2px 4px;border-radius:3px}pre code{font-size:inherit}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}th,td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:11px 13px}th{background:#edf4f7}blockquote{border-left:4px solid #4596ae;background:#f1f7fa;padding:12px 20px;margin:20px 0}blockquote p{margin:5px 0}.lead{font-size:20px}.note{background:#eaf4f7;padding:16px 20px;border-radius:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{border:1px solid var(--line);padding:20px;border-radius:10px}.card h2{margin-top:0;font-size:1.15rem}.tag{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:13px;color:var(--muted)}details{margin:18px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){main{margin:0;padding:22px 18px;border:0;border-radius:0}h1{font-size:1.65rem}table{min-width:600px}}@media print{body{background:white;font-size:11pt}main{border:0;margin:0;padding:0;max-width:none}nav,.no-print{display:none}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:inherit}table{font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}details> *{display:block}}
+</style></head><body><main><nav aria-label="Main navigation"><a href="Open-Me.html">Start here</a><a href="SHARED_TECH_BRIEF.html">Shared brief</a><a href="INTERFACES.html">Interfaces</a><a href="CLASS_TEST_PLAN.html">Class tests</a><a href="CODE.html">Python example</a></nav><h1>Agent entry point — PiDog team handoff</h1>
+<p>This folder is a self-contained handoff for a two-robot SunFounder PiDog V2 class project. You do not need the original chat. Human browser entry: <code>../Open Me.html</code>. Canonical agent sources: Markdown and Python files, not the generated HTML.</p>
+<h2>Assistant compatibility</h2>
+<p>These are ordinary text instructions for any coding assistant. Do not assume any product-specific skill, automatic file loading, terminal, editor, attachment support, or code execution. Read the supplied material explicitly. If you can edit files and run tests, do so within the assigned scope. Otherwise provide proposed file contents/patches and exact test commands, and say clearly that they were not executed. If ZIP access is unavailable, ask for the extracted relevant files or pasted text.</p>
+<h2>Start here</h2>
+<ol>
+<li>Read <code>handoff.json</code> for paths, roles, commands, implementation status, and missing inputs.</li>
+<li>Read <code>SHARED_TECH_BRIEF.md</code>, then <code>INTERFACES.md</code> (v1.0), then <code>VALIDATION.md</code>.</li>
+<li>Determine the user's assigned role from their message or explicitly named task brief. If absent, ask which role they own: Person 1 communications, Person 2 sound/movement, Person 3 vision, or an explicitly assigned coordinator/integration or dance/music task. While waiting, inspect the shared contract and, if execution is available, run the baseline tests; do not choose an implementation role or implement all roles automatically.</li>
+<li>Read only the assigned task brief plus relevant example files. Read <code>CLASS_TEST_PLAN.md</code> before preparing hardware checks.</li>
+<li>Inspect the actual target repository and its applicable instructions before changes. This package is an example/handoff, not proof the target repository or hardware is configured.</li>
+</ol>
+<h2>Scope and ownership</h2>
+<ul>
+<li>John is confirmed for Person 1 communications only: TCP, messaging, liveness/reconnection, and communication tests.</li>
+<li>Coordinator/integration and dance/music adaptation are unassigned; see briefs/TASK_COORDINATOR.md and briefs/TASK_DANCE_MUSIC.md. Do not assign them to John or Person 1 by implication.</li>
+<li>John can provide old dance/music code. Code authorship or provision is not an assignment to adapt, integrate, test, or maintain it.</li>
+<li>Person 2 owns sound direction/playback and all servo movement, range checks, stopping, and the real Motion adapter.</li>
+<li>Person 3 owns camera/color detection and the real Vision adapter. Vision never issues servo commands.</li>
+<li>Each role keeps fake collaborators to avoid waiting for other implementations.</li>
+<li><code>INTERFACES.md</code> is authoritative. Preserve <code>example/contracts.py</code> signatures. Propose cross-role interface changes to the user/team before adopting them, rather than silently changing the contract.</li>
+<li>Reuse SunFounder examples and installed APIs. Do not create a movement engine, classifier, cloud service, or separate coordinator server. Default bark is coordinated by TCP; unique-sound classification is excluded.</li>
+<li>One shared Pidog instance and one servo owner per robot. Never initialize hardware at import time or in laptop tests. Hardware operation must be selected explicitly.</li>
+<li>Preserve and wrap the user's existing dance/music. Their real files are absent; the fake functions are placeholders, not replacements.</li>
+</ul>
+<h2>Implementation status</h2>
+<p>The briefs and local interfaces exist. The example has real loopback TCP and fake sensing/motion/performance. Nine automated baseline tests passed at preparation. No real robot integration or hardware acceptance has been done. Do not mistake the illustrative fixed exchange for a complete production coordinator.</p>
+<p>Missing production pieces include background STOP processing during actions, heartbeat, reconnect policy, full payload/state validation, clock checks, hardware adapters, continuous obstacle monitoring, and bounded search/reacquisition. See the assigned task brief for ownership.</p>
+<h2>Verification and continuation</h2>
+<p>From the <code>agent-project</code> folder, Python 3.10+:</p>
+<pre><code class="language-sh">python3 -m unittest discover -s example -p 'test_*.py' -v
+python3 example/demo.py
+</code></pre>
+<p>No third-party package is needed for the baseline. Do not install Pi-only dependencies to run fake tests. Add meaningful owned-component tests with simulated collaborators; report remaining physical checks separately. A successful simulated encounter does not prove sound localization, camera coverage, balance, or dance clearance.</p>
+<p>Report changed files, test commands/results, unresolved inputs, and exact next hardware check. Update the relevant task note/validation record when completing work. Keep implementation evidence distinct from plans.</p>
+<h2>Missing inputs</h2>
+<p>Actual existing class scripts, dance/music files/assets and callable entry points; installed package and Python versions on each Pi; classroom network addresses and connectivity; selected colors, physical thresholds, and measured dance spacing. Continue independent fake tests while awaiting these inputs. Never fabricate hardware results or rewrite missing choreography.</p><footer>PiDog team handoff · November 9, 2026 · Interface v1.0 · Local, offline documents. Hardware validation remains outstanding.</footer></main></body></html>

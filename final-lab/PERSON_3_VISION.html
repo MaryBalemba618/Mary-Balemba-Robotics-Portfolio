@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Person 3 — partner vision · PiDog team handoff</title><style>
+:root{color-scheme:light;--ink:#193044;--muted:#536778;--line:#dce4eb;--accent:#125e78}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:30px auto;padding:34px 42px 48px;background:white;border:1px solid var(--line);border-radius:14px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;font-size:15px}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#093e52}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.025em}h2{font-size:1.35rem;margin-top:32px}h3{font-size:1.1rem}p,li{max-width:82ch}li{margin:5px 0}pre{background:#102839;color:#e9f3f8;padding:20px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}p code,li code,td code{background:#edf3f7;padding:2px 4px;border-radius:3px}pre code{font-size:inherit}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}th,td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:11px 13px}th{background:#edf4f7}blockquote{border-left:4px solid #4596ae;background:#f1f7fa;padding:12px 20px;margin:20px 0}blockquote p{margin:5px 0}.lead{font-size:20px}.note{background:#eaf4f7;padding:16px 20px;border-radius:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{border:1px solid var(--line);padding:20px;border-radius:10px}.card h2{margin-top:0;font-size:1.15rem}.tag{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:13px;color:var(--muted)}details{margin:18px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){main{margin:0;padding:22px 18px;border:0;border-radius:0}h1{font-size:1.65rem}table{min-width:600px}}@media print{body{background:white;font-size:11pt}main{border:0;margin:0;padding:0;max-width:none}nav,.no-print{display:none}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:inherit}table{font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}details> *{display:block}}
+</style></head><body><main><nav aria-label="Main navigation"><a href="Open-Me.html">Start here</a><a href="SHARED_TECH_BRIEF.html">Shared brief</a><a href="INTERFACES.html">Interfaces</a><a href="CLASS_TEST_PLAN.html">Class tests</a><a href="CODE.html">Python example</a></nav><h1>Person 3 — partner vision</h1>
+<p>Read ../SHARED_TECH_BRIEF.md and ../INTERFACES.md first. Own camera lifecycle, partner color detection, observation stability/freshness, patch test setup, and camera evidence. Reuse SunFounder vilib; do not create a new object detector.</p>
+<h2>Deliverables</h2>
+<ul>
+<li>Vision.observe(target_color) returns the agreed VisionObservation. Use real frame dimensions to normalize x and bounding-box area.</li>
+<li>Stable found/lost rules based on distinct fresh frames, with configurable duration/count and maximum age. Do not repeatedly read cached detection values and call that fresh confirmation.</li>
+<li>Handle no match, camera unavailable, wrong color, multiple same-colored objects, target leaving frame, and moving-head frames. If multiple objects cannot be resolved with the installed API, document this and require a controlled clear scene rather than claiming identity.</li>
+<li>A camera-only test showing/logging selected color, found/lost, x position, area, and observation age, plus optional frame capture for home debugging.</li>
+<li>Repeatable input tests from saved detection observations; webcam/recorded-frame testing only through supported tooling. The laptop fake path must work without vilib, GPIO, or a Pi camera.</li>
+<li>Front, side, rear patch placement recommendation based on the short classroom test.</li>
+</ul>
+<h2>Reuse and boundaries</h2>
+<p>Use the detection portion of SunFounder's Ball Track example. Do not run its original walking/head-control loop within this adapter. Only report observations; Person 2 owns motion and the assigned coordinator/integration owner owns sequence decisions.</p>
+<p>Color patches are the chosen demonstration convention. No QR/ArUco or general robot recognition unless color proves unsuitable and both teams agree to change scope. Do not treat area as physical distance; the ultrasonic adapter supplies front distance.</p>
+<p>Suggested owned files: vision.py, fake_vision.py, tests/test_vision.py, tools/check_camera.py. Do not change network schema or motion behavior independently.</p>
+<h2>Independent acceptance</h2>
+<p>Recorded/synthetic observation tests cover centered/left/right targets, missing target, unstable one-frame flash, cached/stale result, camera failure, and reacquisition. Verify found/lost transitions and normalized outputs. Hardware check: partner patch front/side/rear, selected distance, head scan, both robot cameras. Capture failed frames and exact settings to debug at home.</p>
+<p>No network or other person's completed code is needed: the standalone tool prints the same observation the coordinator will consume.</p>
+<h2>Copyable agent prompt</h2>
+<blockquote>
+<p>Implement my vision adapter using SHARED_TECH_BRIEF.md and INTERFACES.md v1.0. Reuse SunFounder vilib color detection and the existing Ball Track detection example. Match example/contracts.py, normalize using actual frame size, and report stable fresh target observations without issuing any servo commands. Build independent recorded-observation tests and a camera-only check. Handle old cached values explicitly. Do not add a new detector, change shared interfaces, or assume a laptop has Pi hardware. Provide exact checks and list physical validation still needed.</p>
+</blockquote><footer>PiDog team handoff · November 9, 2026 · Interface v1.0 · Local, offline documents. Hardware validation remains outstanding.</footer></main></body></html>

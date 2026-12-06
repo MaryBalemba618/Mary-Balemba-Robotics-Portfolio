@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared technical brief — PiDog encounter and dance · PiDog team handoff</title><style>
+:root{color-scheme:light;--ink:#193044;--muted:#536778;--line:#dce4eb;--accent:#125e78}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:30px auto;padding:34px 42px 48px;background:white;border:1px solid var(--line);border-radius:14px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;font-size:15px}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#093e52}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.025em}h2{font-size:1.35rem;margin-top:32px}h3{font-size:1.1rem}p,li{max-width:82ch}li{margin:5px 0}pre{background:#102839;color:#e9f3f8;padding:20px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}p code,li code,td code{background:#edf3f7;padding:2px 4px;border-radius:3px}pre code{font-size:inherit}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}th,td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:11px 13px}th{background:#edf4f7}blockquote{border-left:4px solid #4596ae;background:#f1f7fa;padding:12px 20px;margin:20px 0}blockquote p{margin:5px 0}.lead{font-size:20px}.note{background:#eaf4f7;padding:16px 20px;border-radius:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{border:1px solid var(--line);padding:20px;border-radius:10px}.card h2{margin-top:0;font-size:1.15rem}.tag{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:13px;color:var(--muted)}details{margin:18px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){main{margin:0;padding:22px 18px;border:0;border-radius:0}h1{font-size:1.65rem}table{min-width:600px}}@media print{body{background:white;font-size:11pt}main{border:0;margin:0;padding:0;max-width:none}nav,.no-print{display:none}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:inherit}table{font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}details> *{display:block}}
+</style></head><body><main><nav aria-label="Main navigation"><a href="Open-Me.html">Start here</a><a href="SHARED_TECH_BRIEF.html">Shared brief</a><a href="INTERFACES.html">Interfaces</a><a href="CLASS_TEST_PLAN.html">Class tests</a><a href="CODE.html">Python example</a></nav><h1>Shared technical brief — PiDog encounter and dance</h1>
+<h2>Goal and constraints</h2>
+<p>Two SunFounder PiDog V2 robots on the same local network discover their partner, meet, and dance to music played by one dog. Hardware is available only during a few hours of class each week. Most development must work on a laptop.</p>
+<p>Reuse SunFounder libraries and examples for playback, sound direction, vision, walking, turning, distance, and stopping. Reuse existing dance/music scripts that John can provide to the assigned owner; providing old code does not assign John this work. New work is limited to adapters, coordination, communication, and tests. Do not add unique-bark classification, a new movement engine, cloud services, a separate central server, SLAM, or arbitrary-room navigation.</p>
+<h2>Initial encounter</h2>
+<p>Dog A is the searching dog and TCP connector. Dog B is the stationary caller, TCP listener, and music player. Both use the same default bark. These are configuration roles, not different codebases. A later milestone may swap searching roles.</p>
+<ol>
+<li>Both connect and exchange IDs and supported protocol version. Validate the configured peer.</li>
+<li>A arms sound detection before sending LISTEN_READY. B then barks once and reports CALL_DONE after playback finishes. A records a fresh sound-direction observation during that window, including while B is barking.</li>
+<li>A uses the existing head movement/turn actions to orient toward the observation, then checks its camera for B's color patches.</li>
+<li>If B is not visible, A may perform a bounded short step only with a fresh usable sound bearing and a fresh clear forward distance reading. Stop to listen/look again. Never walk indefinitely on a remembered bearing.</li>
+<li>After color confirmation, A keeps checking target position and distance during short approach steps. Stop at the configured meeting distance. Unknown, stale, or invalid distance means stop. Blocked means stop/reassess; automatic detours are deferred.</li>
+<li>A reports PARTNER_SEEN and ARRIVED. B can check A's color as it comes into view; both must have fresh visual confirmation before READY_DANCE. B stays still and can request a bounded head/body orientation through its movement adapter if needed.</li>
+<li>Both confirm ready with adequate space for the existing dance. A proposes a scheduled start; B acknowledges. At the agreed start both dance; only B plays music. Searching and sound-trigger reactions are disabled during dance.</li>
+<li>Both report DANCE_FINISHED and return to idle. Failures transition to STOPPED; no automatic replay.</li>
+</ol>
+<p>Colored patches are an agreed demonstration identity convention, not general robot recognition. Same-colored room objects may cause false positives. Sound direction does not establish sound identity or distance. A quiet classroom and coordinated calling reduce interference but do not guarantee detection.</p>
+<h2>System map and ownership</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Owner</th>
+<th>Existing implementation</th>
+<th>Integration work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP + message validation</td>
+<td>John (Person 1: communications)</td>
+<td>Python standard library</td>
+<td>Framing, peer/session validation, timeouts, connection handling</td>
+</tr>
+<tr>
+<td>Coordinator</td>
+<td>Unassigned integration owner</td>
+<td>Small state machine</td>
+<td>Sequence, state validation, readiness, cancellation, dance scheduling</td>
+</tr>
+<tr>
+<td>Sound direction and playback</td>
+<td>Person 2</td>
+<td>SunFounder ears and default bark</td>
+<td>Arm/capture observation, timestamp it, bound listening window</td>
+</tr>
+<tr>
+<td>Looking, turning, walking, stopping</td>
+<td>Person 2</td>
+<td>SunFounder pidog actions</td>
+<td>One motion owner, short actions, completion, cancellation</td>
+</tr>
+<tr>
+<td>Distance/obstacle checks</td>
+<td>Person 2</td>
+<td>SunFounder Patrol distance and stop APIs</td>
+<td>Freshness, invalid readings, monitoring during approach</td>
+</tr>
+<tr>
+<td>Camera/partner color</td>
+<td>Person 3</td>
+<td>SunFounder vilib color detection</td>
+<td>Stable observations, normalized position, lost/freshness handling</td>
+</tr>
+<tr>
+<td>Dance/music</td>
+<td>Unassigned dance/music owner</td>
+<td>Existing scripts</td>
+<td>Accept shared Pidog instance, completion, stop support, scheduled trigger</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>Each owner within assigned component</td>
+<td>Standard-library fakes supplied</td>
+<td>Reproducible component and integration scenarios</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only one application-owned <code>Pidog</code> instance per physical robot. Only the motion adapter issues servo commands. Dance receives exclusive motion ownership; vision never commands servos. Do not run standalone SunFounder examples alongside the integrated application. Adapt their functions instead.</p>
+<h2>Milestones and dependencies</h2>
+<ul>
+<li>M0: All assigned component owners read interface v1 and run the supplied simulation. No hardware dependency.</li>
+<li>M1: Each owner passes their standalone tests using fake collaborators. No dependency on another completed adapter.</li>
+<li>M2: Combine real TCP with fake sensors/actions. Then replace one fake adapter at a time.</li>
+<li>M3: Classroom: communication first, camera detection second; then default-bark direction, short movement/stop, and one encounter/dance.</li>
+</ul>
+<p>Final integration depends on the required systems. Development does not: fake inputs/outputs replace missing components. Changes to shared interfaces must be agreed by all owners and reflected in the contract and example before use.</p>
+<h2>Configuration still requiring evidence</h2>
+<p>Python and installed pidog/robot-hat/vilib versions; original dance/music files and entry points; peer IP and TCP port; school network permission for device-to-device traffic; each dog's patch color and placement; detection stability and maximum age; usable bark range; movement speed and step limit; clear-path and meeting distances; dance movement envelope and music duration.</p>
+<p>All physical thresholds are class-tuned configuration. Do not copy the Patrol example's distance threshold as proof that the dogs have enough room to dance.</p>
+<h2>Reuse references</h2>
+<ul>
+<li><a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/py_b11_sound_direction.html">Sound direction example</a>: sound-detected flag and direction in degrees.</li>
+<li><a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/py_13_ball_track.html">Color tracking example</a>: vilib color observations and existing head/body tracking. Reuse detection; route all motion through the motion owner.</li>
+<li><a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/py_3_patrol.html">Patrol example</a>: distance checks and obstacle stop. This is not a path planner.</li>
+<li><a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/py_b5_stop_action.html">Action completion and stopping</a>: wait and stop methods. Waiting for completion must not block network/stop handling.</li>
+<li><a href="https://docs.python.org/3/library/asyncio-stream.html">Python TCP streams</a>: standard-library networking.</li>
+</ul>
+<p>Verify actual installed APIs before adapting examples; documentation and existing class scripts may use different import paths or signatures.</p><footer>PiDog team handoff · November 9, 2026 · Interface v1.0 · Local, offline documents. Hardware validation remains outstanding.</footer></main></body></html>

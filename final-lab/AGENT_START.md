@@ -1,0 +1,9 @@
+# Give this to your coding agent
+
+Attach the whole ZIP and tell the agent to start at `agent-project/ASSISTANT_INSTRUCTIONS.txt`, or open the extracted `agent-project` folder in your coding agent. Specify your assigned workstream in the prompt below.
+
+> Read agent-project/ASSISTANT_INSTRUCTIONS.txt and agent-project/handoff.json first. Work from agent-project/. My assignment is [Person 1 communications / Person 2 sound and movement / Person 3 vision / coordinator and integration / dance and music]. Read the shared technical brief, interface contract, validation record, and my assigned task brief. Inspect the Python example and target repository if available. If you can edit files and execute code, run baseline tests and implement my owned component; otherwise prepare proposed files/patches and test commands without claiming execution. Work with fake collaborators so it can be tested independently at home. Preserve the shared interfaces and other owners' files; reuse SunFounder features. Hardware is unavailable except during class. Reuse existing dance/music scripts when supplied, but code provision does not assign their author that work. John handles communications only; coordinator/integration and dance/music owners are unassigned. Report test evidence, missing inputs, and the next hardware check separately.
+
+If the agent cannot read ZIP attachments, extract the package and point the agent at the folder. Browser pages are for people; original Markdown/Python files are included for agents. Not every chat product can execute code or modify files; in those products the same brief can guide code preparation, but checks need a coding environment.
+
+These are ordinary files for any assistant. If your tool cannot accept ZIPs or folders, paste ASSISTANT_INSTRUCTIONS.txt, SHARED_TECH_BRIEF.md, INTERFACES.md, and your assigned task brief, then provide relevant example source as needed.

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python source · PiDog team handoff</title><style>
+:root{color-scheme:light;--ink:#193044;--muted:#536778;--line:#dce4eb;--accent:#125e78}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:30px auto;padding:34px 42px 48px;background:white;border:1px solid var(--line);border-radius:14px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px;font-size:15px}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#093e52}
+h1{font-size:2rem;line-height:1.2;letter-spacing:-.025em}h2{font-size:1.35rem;margin-top:32px}h3{font-size:1.1rem}p,li{max-width:82ch}li{margin:5px 0}pre{background:#102839;color:#e9f3f8;padding:20px;overflow:auto;border-radius:8px;line-height:1.5;font-size:14px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}p code,li code,td code{background:#edf3f7;padding:2px 4px;border-radius:3px}pre code{font-size:inherit}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}th,td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:11px 13px}th{background:#edf4f7}blockquote{border-left:4px solid #4596ae;background:#f1f7fa;padding:12px 20px;margin:20px 0}blockquote p{margin:5px 0}.lead{font-size:20px}.note{background:#eaf4f7;padding:16px 20px;border-radius:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{border:1px solid var(--line);padding:20px;border-radius:10px}.card h2{margin-top:0;font-size:1.15rem}.tag{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:13px;color:var(--muted)}details{margin:18px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){main{margin:0;padding:22px 18px;border:0;border-radius:0}h1{font-size:1.65rem}table{min-width:600px}}@media print{body{background:white;font-size:11pt}main{border:0;margin:0;padding:0;max-width:none}nav,.no-print{display:none}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:inherit}table{font-size:9pt}h2,h3{break-after:avoid}tr{break-inside:avoid}details> *{display:block}}
+</style></head><body><main><nav aria-label="Main navigation"><a href="Open-Me.html">Start here</a><a href="SHARED_TECH_BRIEF.html">Shared brief</a><a href="INTERFACES.html">Interfaces</a><a href="CLASS_TEST_PLAN.html">Class tests</a><a href="CODE.html">Python example</a></nav><h1>Python interface example</h1><p>Read the source below or pass the original Python files to your coding agent. These pages do not execute Python. See the <a href="EXAMPLE_README.html">example instructions</a> to run it.</p><details><summary>contracts.py</summary><p><a href="contracts.py" download>Save original Python file</a></p><pre><code>&quot;&quot;&quot;Local interfaces shared by all three teams. No hardware imports.&quot;&quot;&quot;
+from dataclasses import dataclass
+from typing import Protocol
+
+
+@dataclass(frozen=True)
+class VisionObservation:
+    found: bool
+    x_norm: float | None
+    area_fraction: float
+    observed_at: float  # Local monotonic time of source observation.
+
+
+@dataclass(frozen=True)
+class DistanceObservation:
+    cm: float | None
+    observed_at: float  # Local monotonic time of source observation.
+
+
+class Vision(Protocol):
+    async def observe(self, target_color: str) -&gt; VisionObservation: ...
+
+
+class Motion(Protocol):
+    async def arm_listening(self) -&gt; None: ...
+    async def sound_direction(self, timeout_s: float) -&gt; float | None: ...
+    async def bark(self) -&gt; None: ...
+    async def orient(self, bearing_deg: float) -&gt; None: ...
+    async def distance(self) -&gt; DistanceObservation: ...
+    async def step_forward(self) -&gt; None: ...
+    async def stop(self) -&gt; None: ...
+
+
+class Performance(Protocol):
+    async def dance(self, play_music: bool) -&gt; None: ...
+    async def stop(self) -&gt; None: ...
+</code></pre></details><details><summary>demo.py</summary><p><a href="demo.py" download>Save original Python file</a></p><pre><code>&quot;&quot;&quot;Executable contract illustration: real local TCP, fake hardware only.&quot;&quot;&quot;
+import argparse
+import asyncio
+import contextlib
+import time
+from fakes import FakeMotion, FakePerformance, FakeVision
+from wire import EncounterStopped, Peer, ProtocolError
+
+
+async def encounter(peer, motion, vision, performance, scenario):
+    try:
+        await peer.send(&quot;HELLO&quot;)
+        await peer.expect(&quot;HELLO&quot;)
+        if peer.dog == &quot;A&quot;:
+            await motion.arm_listening()
+            await peer.send(&quot;LISTEN_READY&quot;, attempt=1)
+            # Hardware adapter has been capturing since arm_listening, not since CALL_DONE.
+            direction = await motion.sound_direction(1.0)
+            called = await peer.expect(&quot;CALL_DONE&quot;)
+            if called.get(&quot;attempt&quot;) != 1 or direction is None:
+                raise EncounterStopped(&quot;missing matching call/direction&quot;)
+            await motion.orient(direction)
+            obs = await vision.observe(&quot;blue&quot;)
+            if not obs.found:
+                # Teaching example aborts; final coordinator performs bounded retries.
+                raise EncounterStopped(&quot;partner not found; search example budget exhausted&quot;)
+            await peer.send(&quot;PARTNER_SEEN&quot;, target=&quot;B&quot;)
+            for _ in range(2):
+                reading = await motion.distance()
+                if (reading.cm is None or time.monotonic() - reading.observed_at &gt; 0.5
+                        or reading.cm &lt;= 20):
+                    raise EncounterStopped(&quot;blocked or unknown path&quot;)
+                # 80 cm and 20 cm are fictional simulation values, not hardware settings.
+                if reading.cm &lt;= 80:
+                    break
+                await motion.step_forward()
+                if not (await vision.observe(&quot;blue&quot;)).found:
+                    raise EncounterStopped(&quot;target lost during approach&quot;)
+            else:
+                raise EncounterStopped(&quot;approach budget exhausted&quot;)
+            await motion.stop()
+            await peer.send(&quot;ARRIVED&quot;)
+            await peer.expect(&quot;PARTNER_SEEN&quot;)
+            await peer.send(&quot;READY_DANCE&quot;)
+            await peer.expect(&quot;READY_DANCE&quot;)
+            start = time.time() + 0.1  # Shared host clock; hardware needs clock checks/lead time.
+            await peer.send(&quot;START_DANCE&quot;, start_at_unix_s=start)
+            await peer.expect(&quot;START_ACK&quot;)
+        else:
+            ready = await peer.expect(&quot;LISTEN_READY&quot;)
+            if ready.get(&quot;attempt&quot;) != 1:
+                raise ProtocolError(&quot;unexpected attempt&quot;)
+            await motion.bark()
+            await peer.send(&quot;CALL_DONE&quot;, attempt=1)
+            await peer.expect(&quot;PARTNER_SEEN&quot;)
+            await peer.expect(&quot;ARRIVED&quot;)
+            if not (await vision.observe(&quot;red&quot;)).found:
+                raise EncounterStopped(&quot;caller cannot see partner&quot;)
+            await peer.send(&quot;PARTNER_SEEN&quot;, target=&quot;A&quot;)
+            await peer.expect(&quot;READY_DANCE&quot;)
+            await peer.send(&quot;READY_DANCE&quot;)
+            proposed = await peer.expect(&quot;START_DANCE&quot;)
+            start = proposed.get(&quot;start_at_unix_s&quot;)
+            if type(start) not in (int, float) or not 0 &lt; start - time.time() &lt; 5:
+                raise ProtocolError(&quot;invalid/expired start&quot;)
+            await peer.send(&quot;START_ACK&quot;)
+        await asyncio.sleep(max(0, start - time.time()))
+        await performance.dance(play_music=peer.dog == &quot;B&quot;)
+        await peer.send(&quot;DANCE_FINISHED&quot;)
+        await peer.expect(&quot;DANCE_FINISHED&quot;)
+        return &quot;FINISHED&quot;
+    except (EncounterStopped, ProtocolError, ConnectionError, asyncio.TimeoutError) as exc:
+        print(f&quot;{peer.dog}: STOPPED: {exc}&quot;, flush=True)
+        with contextlib.suppress(Exception):
+            await peer.send(&quot;STOP&quot;, reason=str(exc))
+        return &quot;STOPPED&quot;
+    finally:
+        await motion.stop()
+        await performance.stop()
+        with contextlib.suppress(ConnectionError):
+            await peer.close()
+
+
+async def run_demo(scenario=&quot;normal&quot;):
+    loop = asyncio.get_running_loop()
+    accepted = loop.create_future()
+
+    def on_connection(reader, writer):
+        if accepted.done():
+            writer.close()
+        else:
+            accepted.set_result((reader, writer))
+
+    server = await asyncio.start_server(on_connection, &quot;127.0.0.1&quot;, 0, limit=4096)
+    try:
+        port = server.sockets[0].getsockname()[1]
+        ar, aw = await asyncio.open_connection(&quot;127.0.0.1&quot;, port, limit=4096)
+        br, bw = await asyncio.wait_for(accepted, 2)
+        a = Peer(ar, aw, &quot;A&quot;, &quot;B&quot;)
+        b = Peer(br, bw, &quot;B&quot;, &quot;A&quot;)
+        motions = [FakeMotion(&quot;A&quot;, scenario == &quot;blocked&quot;), FakeMotion(&quot;B&quot;)]
+        performances = [FakePerformance(&quot;A&quot;), FakePerformance(&quot;B&quot;)]
+        if scenario == &quot;disconnect&quot;:
+            await b.close()
+        results = await asyncio.gather(
+            encounter(a, motions[0], FakeVision(scenario != &quot;not-found&quot;), performances[0], scenario),
+            encounter(b, motions[1], FakeVision(), performances[1], scenario))
+        print(&quot;RESULT:&quot;, &quot;, &quot;.join(results), flush=True)
+        return results, motions, performances
+    finally:
+        server.close()
+        await server.wait_closed()
+
+
+if __name__ == &quot;__main__&quot;:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;--scenario&quot;, choices=[&quot;normal&quot;, &quot;blocked&quot;, &quot;not-found&quot;, &quot;disconnect&quot;], default=&quot;normal&quot;)
+    args = parser.parse_args()
+    result, _, _ = asyncio.run(run_demo(args.scenario))
+    expected = &quot;FINISHED&quot; if args.scenario == &quot;normal&quot; else &quot;STOPPED&quot;
+    raise SystemExit(0 if result == [expected, expected] else 1)
+</code></pre></details><details><summary>fakes.py</summary><p><a href="fakes.py" download>Save original Python file</a></p><pre><code>&quot;&quot;&quot;Deterministic events, not a physical or acoustic simulation.&quot;&quot;&quot;
+import asyncio
+import time
+from contracts import DistanceObservation, VisionObservation
+
+
+class FakeVision:
+    def __init__(self, found=True):
+        self.found = found
+
+    async def observe(self, target_color):
+        return VisionObservation(self.found, 0.0 if self.found else None,
+                                 0.15 if self.found else 0.0, time.monotonic())
+
+
+class FakeMotion:
+    def __init__(self, dog, blocked=False):
+        self.dog = dog
+        self.blocked = blocked
+        self.steps = 0
+        self.armed = False
+        self.stopped = False
+        self.commands = []
+
+    def log(self, action):
+        self.commands.append(action)
+        print(f&quot;{self.dog}: {action}&quot;, flush=True)
+
+    async def arm_listening(self):
+        self.armed = True
+        self.log(&quot;sound detection armed&quot;)
+
+    async def sound_direction(self, timeout_s):
+        if not self.armed:
+            raise RuntimeError(&quot;must arm before listening&quot;)
+        self.armed = False
+        return 90.0
+
+    async def bark(self):
+        self.log(&quot;default bark [simulated]&quot;)
+        await asyncio.sleep(0.01)
+
+    async def orient(self, bearing_deg):
+        self.log(f&quot;orient toward {bearing_deg} degrees [simulated]&quot;)
+
+    async def distance(self):
+        cm = 10.0 if self.blocked else (70.0 if self.steps else 100.0)
+        return DistanceObservation(cm, time.monotonic())
+
+    async def step_forward(self):
+        if self.blocked:
+            raise RuntimeError(&quot;blocked step requested&quot;)
+        self.steps += 1
+        self.log(&quot;one short step [simulated]&quot;)
+        await asyncio.sleep(0.01)
+
+    async def stop(self):
+        self.stopped = True
+        self.log(&quot;stop motion [simulated]&quot;)
+
+
+class FakePerformance:
+    def __init__(self, dog):
+        self.dog = dog
+        self.started = False
+        self.played_music = False
+        self.stopped = False
+
+    async def dance(self, play_music):
+        self.started = True
+        self.played_music = play_music
+        print(f&quot;{self.dog}: existing dance placeholder; music={play_music}&quot;, flush=True)
+        await asyncio.sleep(0.02)
+
+    async def stop(self):
+        self.stopped = True
+</code></pre></details><details><summary>test_demo.py</summary><p><a href="test_demo.py" download>Save original Python file</a></p><pre><code>import asyncio
+import contextlib
+import io
+import json
+import unittest
+from demo import run_demo
+from wire import Peer, ProtocolError
+
+
+class DemoTests(unittest.IsolatedAsyncioTestCase):
+    async def test_normal_both_dance_only_b_plays_music(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            result, motions, performances = await run_demo()
+        self.assertEqual(result, [&quot;FINISHED&quot;, &quot;FINISHED&quot;])
+        self.assertEqual([p.started for p in performances], [True, True])
+        self.assertEqual([p.played_music for p in performances], [False, True])
+        self.assertEqual(motions[0].steps, 1)
+        self.assertEqual(motions[1].steps, 0)
+
+    async def test_blocked_path_never_steps_or_dances(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            result, motions, performances = await run_demo(&quot;blocked&quot;)
+        self.assertEqual(result, [&quot;STOPPED&quot;, &quot;STOPPED&quot;])
+        self.assertEqual(motions[0].steps, 0)
+        self.assertFalse(any(p.started for p in performances))
+        self.assertTrue(all(m.stopped for m in motions))
+
+    async def test_missing_target_never_approaches(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            result, motions, performances = await run_demo(&quot;not-found&quot;)
+        self.assertEqual(result, [&quot;STOPPED&quot;, &quot;STOPPED&quot;])
+        self.assertEqual(motions[0].steps, 0)
+        self.assertFalse(any(p.started for p in performances))
+
+    async def test_closed_connection_never_dances(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            result, motions, performances = await run_demo(&quot;disconnect&quot;)
+        self.assertEqual(result, [&quot;STOPPED&quot;, &quot;STOPPED&quot;])
+        self.assertFalse(any(p.started for p in performances))
+        self.assertTrue(all(m.stopped for m in motions))
+
+
+class FramingTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        accepted = asyncio.get_running_loop().create_future()
+        self.server = await asyncio.start_server(
+            lambda r, w: accepted.set_result((r, w)), &quot;127.0.0.1&quot;, 0, limit=4096)
+        port = self.server.sockets[0].getsockname()[1]
+        self.reader, self.writer = await asyncio.open_connection(&quot;127.0.0.1&quot;, port)
+        r, w = await accepted
+        self.peer = Peer(r, w, &quot;B&quot;, &quot;A&quot;)
+
+    async def asyncTearDown(self):
+        self.writer.close()
+        await self.writer.wait_closed()
+        await self.peer.close()
+        self.server.close()
+        await self.server.wait_closed()
+
+    def frame(self, seq=1, sender=&quot;A&quot;, encounter=&quot;demo-001&quot;):
+        return (json.dumps(dict(version=1, encounter_id=encounter, sender=sender,
+                                seq=seq, type=&quot;HELLO&quot;, payload={})) + &quot;\n&quot;).encode()
+
+    async def test_partial_and_combined_frames_and_duplicate(self):
+        frame = self.frame()
+        self.writer.write(frame[:10])
+        await self.writer.drain()
+        pending = asyncio.create_task(self.peer.receive())
+        await asyncio.sleep(0.01)
+        self.assertFalse(pending.done())
+        self.writer.write(frame[10:] + frame + self.frame(seq=2))
+        await self.writer.drain()
+        self.assertEqual((await pending)[&quot;seq&quot;], 1)
+        self.assertEqual((await self.peer.receive())[&quot;seq&quot;], 2)
+
+    async def test_wrong_peer_rejected(self):
+        self.writer.write(self.frame(sender=&quot;B&quot;))
+        await self.writer.drain()
+        with self.assertRaises(ProtocolError):
+            await self.peer.receive()
+
+    async def test_wrong_encounter_rejected(self):
+        self.writer.write(self.frame(encounter=&quot;old&quot;))
+        await self.writer.drain()
+        with self.assertRaises(ProtocolError):
+            await self.peer.receive()
+
+    async def test_non_string_event_rejected(self):
+        msg = json.loads(self.frame())
+        msg[&quot;type&quot;] = []
+        self.writer.write((json.dumps(msg) + &quot;\n&quot;).encode())
+        await self.writer.drain()
+        with self.assertRaises(ProtocolError):
+            await self.peer.receive()
+
+    async def test_oversized_frame_rejected(self):
+        self.writer.write(b&quot;x&quot; * 4100 + b&quot;\n&quot;)
+        await self.writer.drain()
+        with self.assertRaises(ProtocolError):
+            await self.peer.receive()
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()
+</code></pre></details><details><summary>wire.py</summary><p><a href="wire.py" download>Save original Python file</a></p><pre><code>&quot;&quot;&quot;Small real-TCP framing example. Production recovery belongs to Person 1.&quot;&quot;&quot;
+import asyncio
+import json
+
+TYPES = {&quot;HELLO&quot;, &quot;LISTEN_READY&quot;, &quot;CALL_DONE&quot;, &quot;PARTNER_SEEN&quot;, &quot;ARRIVED&quot;,
+         &quot;READY_DANCE&quot;, &quot;START_DANCE&quot;, &quot;START_ACK&quot;, &quot;DANCE_FINISHED&quot;,
+         &quot;HEARTBEAT&quot;, &quot;STOP&quot;}
+MAX_BYTES = 4096
+
+
+class ProtocolError(Exception):
+    pass
+
+
+class EncounterStopped(Exception):
+    pass
+
+
+class Peer:
+    def __init__(self, reader, writer, dog, other, encounter=&quot;demo-001&quot;):
+        self.reader, self.writer = reader, writer
+        self.dog, self.other, self.encounter = dog, other, encounter
+        self.seq = self.last_received = 0
+        self.lock = asyncio.Lock()
+
+    async def send(self, kind, **payload):
+        if kind not in TYPES:
+            raise ProtocolError(&quot;unknown event&quot;)
+        async with self.lock:
+            self.seq += 1
+            message = dict(version=1, encounter_id=self.encounter,
+                           sender=self.dog, seq=self.seq, type=kind, payload=payload)
+            raw = (json.dumps(message, allow_nan=False) + &quot;\n&quot;).encode()
+            if len(raw) &gt; MAX_BYTES:
+                raise ProtocolError(&quot;oversized event&quot;)
+            self.writer.write(raw)
+            await self.writer.drain()
+        print(f&quot;{self.dog} -&gt; {self.other}: {kind}&quot;, flush=True)
+
+    async def receive(self, timeout=2.0):
+        async def read_valid():
+            while True:
+                try:
+                    raw = await self.reader.readline()
+                except (ValueError, asyncio.LimitOverrunError) as exc:
+                    raise ProtocolError(&quot;oversized frame&quot;) from exc
+                if not raw:
+                    raise ConnectionError(&quot;peer disconnected&quot;)
+                if len(raw) &gt; MAX_BYTES or not raw.endswith(b&quot;\n&quot;):
+                    raise ProtocolError(&quot;oversized or incomplete frame&quot;)
+                try:
+                    msg = json.loads(raw)
+                except (ValueError, UnicodeError) as exc:
+                    raise ProtocolError(&quot;invalid JSON&quot;) from exc
+                if not isinstance(msg, dict):
+                    raise ProtocolError(&quot;expected object&quot;)
+                if (type(msg.get(&quot;version&quot;)) is not int or msg[&quot;version&quot;] != 1
+                        or msg.get(&quot;encounter_id&quot;) != self.encounter
+                        or msg.get(&quot;sender&quot;) != self.other
+                        or type(msg.get(&quot;seq&quot;)) is not int or msg[&quot;seq&quot;] &lt; 1
+                        or not isinstance(msg.get(&quot;type&quot;), str)
+                        or msg[&quot;type&quot;] not in TYPES
+                        or not isinstance(msg.get(&quot;payload&quot;), dict)):
+                    raise ProtocolError(&quot;invalid envelope/peer/session&quot;)
+                if msg[&quot;seq&quot;] &lt;= self.last_received:
+                    continue  # Duplicate cannot trigger an action twice.
+                self.last_received = msg[&quot;seq&quot;]
+                if msg[&quot;type&quot;] == &quot;STOP&quot;:
+                    raise EncounterStopped(str(msg[&quot;payload&quot;].get(&quot;reason&quot;, &quot;peer stop&quot;)))
+                return msg
+        return await asyncio.wait_for(read_valid(), timeout)
+
+    async def expect(self, kind):
+        msg = await self.receive()
+        if msg[&quot;type&quot;] != kind:
+            raise ProtocolError(f&quot;expected {kind}, got {msg[&#x27;type&#x27;]}&quot;)
+        return msg[&quot;payload&quot;]
+
+    async def close(self):
+        self.writer.close()
+        await self.writer.wait_closed()
+</code></pre></details><footer>PiDog team handoff · November 9, 2026 · Interface v1.0 · Local, offline documents. Hardware validation remains outstanding.</footer></main></body></html>
