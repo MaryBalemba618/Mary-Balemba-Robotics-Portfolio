@@ -41,7 +41,8 @@ Open [index.html](index.html) in a browser after downloading the repository.
 
 - [Course walkthrough](lab-journal.html#course-process) · the process from PiDog assembly through Lab 10
 - [Final lab](lab-journal.html#final-demo) · the two-robot command sequence and simulation results
-- [Two-robot final demo video](https://houcomcol-my.sharepoint.com/:v:/r/personal/w1419143_student_hccs_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw1419143%5Fstudent%5Fhccs%5Fedu%2FDocuments%2Fngocbaokim%2Enguyen%2C%20camila%2Eferreiradasilva%2C%20marynyando%2Ebalemba%2C%20peter%2Efasipe%2C%20grace%2Enkazi%2C%20king%2Eowusu%2C%20John%20Nguyen%2EMOV&share=cQpjgw5T429hQLQZgGfvmOFgEgUDVlCQqvXMvoTIHTb5hDCLsA) · HCC SharePoint recording
+- [Two-robot final demo video](pidog-two-robot-final-demo.mp4) · MP4 with original audio
+- [SharePoint copy](https://houcomcol-my.sharepoint.com/:v:/r/personal/w1419143_student_hccs_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw1419143%5Fstudent%5Fhccs%5Fedu%2FDocuments%2Fngocbaokim%2Enguyen%2C%20camila%2Eferreiradasilva%2C%20marynyando%2Ebalemba%2C%20peter%2Efasipe%2C%20grace%2Enkazi%2C%20king%2Eowusu%2C%20John%20Nguyen%2EMOV&share=cQpjgw5T429hQLQZgGfvmOFgEgUDVlCQqvXMvoTIHTb5hDCLsA) · HCC SharePoint recording
 - [Final lab handoff (ZIP)](pidog-final-lab-handoff.zip) · overview, roles, interface contract, test plan, validation notes, and runnable Python example
 
 ## My part in the group work
