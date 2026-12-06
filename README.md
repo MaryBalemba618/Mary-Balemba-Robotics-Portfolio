@@ -5,9 +5,21 @@ Robotic Operating & Autonomous Systems & Platforms
 
 This is my individual portfolio for the course. I used the SunFounder PiDog to connect the work I did on hardware, sensors, Python, and robot movement. The lab work was done with Group Three, which included Kim and Camila.
 
+## Featured work
+
+| Project | Focus | Evidence |
+| --- | --- | --- |
+| [PiDog build and lab progression](PIDOG_LABS.md) | Raspberry Pi OS, Robot HAT, servo control, sensors, and browser-based commands | [Timestamped course walkthrough](COURSE_WALKTHROUGH.md), [lab journal](lab-journal.html), [sensor summary](pidog-sensors.pdf) |
+| [Group Three motion and behavior midterm](PIDOG_LABS.md#group-three-midterm) | Python motion practice, face tracking, and patrol | [Midterm report](group-3-midterm-report.docx) |
+| [Two-group PiDog final project](final-lab/) | TCP messaging, simulated sensor inputs, command coordination, and fault handling | [Python demo](final-lab/demo.py), [test suite](final-lab/test_demo.py), [validation](final-lab/VALIDATION.md) |
+
+**Skills and tools:** Python, Raspberry Pi 5, Linux, Robot HAT, servo control, ultrasonic distance sensing, computer vision, TCP and JSON, and Python unittest.
+
+**Contact:** [Mary Balemba on GitHub](https://github.com/MaryBalemba618)
+
 ## Portfolio pages
 
-For the interactive portfolio and embedded videos, [download the ZIP](https://github.com/MaryBalemba618/Robotics-Coursework-Portfolio/archive/refs/heads/main.zip), extract it, and open `index.html` in your browser. GitHub displays the HTML source in its file viewer.
+For the interactive portfolio and embedded videos, [download the ZIP](https://github.com/MaryBalemba618/Mary-Balemba-Robotics-Portfolio/archive/refs/heads/main.zip), extract it, and open `index.html` in your browser. GitHub displays the HTML source in its file viewer.
 
 - [Portfolio home](index.html) · coursework and Raspberry Pi 5 hardware
 - [Lab journal and reflection](lab-journal.html) · six labs, build photos, a silent video, and my Group Three contributions
@@ -41,8 +53,8 @@ For the interactive portfolio and embedded videos, [download the ZIP](https://gi
 
 - [Course walkthrough](COURSE_WALKTHROUGH.md) · six lab descriptions with timestamped YouTube chapters
 - [Final lab files](final-lab/) · browse the briefs, command contract, test plan, validation, and Python code individually
-- [Download the two-robot final demo](https://github.com/MaryBalemba618/Robotics-Coursework-Portfolio/raw/refs/heads/main/pidog-two-robot-final-demo.mp4) · 3:33 MP4 with original audio
-- [Download the classroom demo](https://github.com/MaryBalemba618/Robotics-Coursework-Portfolio/raw/refs/heads/main/pidog-lab-demo-muted.mp4) · silent MP4
+- [Download the two-robot final demo](https://github.com/MaryBalemba618/Mary-Balemba-Robotics-Portfolio/raw/refs/heads/main/pidog-two-robot-final-demo.mp4) · 3:33 MP4 with original audio
+- [Download the classroom demo](https://github.com/MaryBalemba618/Mary-Balemba-Robotics-Portfolio/raw/refs/heads/main/pidog-lab-demo-muted.mp4) · silent MP4
 - [SharePoint copy](https://houcomcol-my.sharepoint.com/:v:/r/personal/w1419143_student_hccs_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw1419143%5Fstudent%5Fhccs%5Fedu%2FDocuments%2Fngocbaokim%2Enguyen%2C%20camila%2Eferreiradasilva%2C%20marynyando%2Ebalemba%2C%20peter%2Efasipe%2C%20grace%2Enkazi%2C%20king%2Eowusu%2C%20John%20Nguyen%2EMOV&share=cQpjgw5T429hQLQZgGfvmOFgEgUDVlCQqvXMvoTIHTb5hDCLsA) · HCC SharePoint recording
 - [Final lab handoff (ZIP)](pidog-final-lab-handoff.zip) · overview, roles, interface contract, test plan, validation notes, and runnable Python example
 
