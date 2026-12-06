@@ -5,15 +5,20 @@ Robotic Operating & Autonomous Systems & Platforms
 
 This is my individual portfolio for the course. I used the SunFounder PiDog to connect the work I did on hardware, sensors, Python, and robot movement. The lab work was done with Group Three, which included Kim and Camila.
 
-## View the portfolio
+## Portfolio pages
 
-Open [index.html](index.html) in a browser after downloading the repository. The site is static and needs no API credentials, server, or Raspberry Pi to open.
+Open [index.html](index.html) in a browser after downloading the repository.
+
+- [Portfolio home](index.html) · coursework and Raspberry Pi 5 hardware
+- [Lab journal and reflection](lab-journal.html) · six labs and my Group Three contributions
+- [Illustrated glossary](glossary.html) · 26 terms with examples and credited photographs, screenshots, or published diagrams
+- [Image credits](IMAGE_CREDITS.md) · image sources and reuse terms
 
 ## Coursework
 
 | Assignment | What I worked on |
 | --- | --- |
-| [Robotics glossary](robotics-glossary.pdf) | Defined 26 terms, with examples and diagrams covering perception, movement, control, and autonomy. |
+| [Robotics glossary](robotics-glossary.pdf) | Defined 26 terms, with examples and sourced images covering perception, movement, control, and autonomy. |
 | [PiDog sensor one-pager](pidog-sensors.pdf) | Connected five sensor inputs to PiDog's decisions and its servo, light, and sound responses. Discussed semi-autonomy and basic testing precautions. |
 | [Raspberry Pi 5 hardware](index.html#hardware) | Explained the Pi 5 processor, camera interfaces, GPIO, Robot HAT, connectivity, power, and cooling using PiDog V2 as an example. |
 

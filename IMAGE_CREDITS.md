@@ -1,0 +1,30 @@
+# Glossary image credits
+
+Each file-page link lists the source and reuse terms. Images are resized. The A* GIF is shown as a still.
+
+1. **Actuator**. [Linear motors.jpg](https://commons.wikimedia.org/wiki/File:Linear_motors.jpg) · Smacmca · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+2. **Artificial Intelligence (AI)**. [Amazon warehouse robot 2020.JPG](https://commons.wikimedia.org/wiki/File:Amazon_warehouse_robot_2020.JPG) · Geni · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+3. **Autonomous System**. [Waymo self-driving car side view.gk.jpg](https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car_side_view.gk.jpg) · Grendelkhan · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+4. **Battery Management System (BMS)**. [Generic Chinese 6S BMS board for lithium batteries 02.jpg](https://commons.wikimedia.org/wiki/File:Generic_Chinese_6S_BMS_board_for_lithium_batteries_02.jpg) · Retired electrician · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+5. **Computer Vision**. [KinectSensor.png](https://commons.wikimedia.org/wiki/File:KinectSensor.png) · Kinect_Sensor_at_E3_2010_(front).jpg : James Pfaff ( litheon ) derivative work: Alphathon TM ( talk ) Captions by Dancter ( talk ) (added to this version by Alphathon TM ( talk ) ) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+6. **Control System**. [Afro-Naze32-6DOF-Flight-Controller-Board-For-QAV250-ZMR250-Quadcopter(1).jpg](https://commons.wikimedia.org/wiki/File:Afro-Naze32-6DOF-Flight-Controller-Board-For-QAV250-ZMR250-Quadcopter(1).jpg) · Unknownlfcg · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+7. **Deep Learning in Robotics**. [Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg](https://commons.wikimedia.org/wiki/File:Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg) · ( MTheiler ) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+8. **End Effector**. [GRIPPER WITH CAMERA.png](https://commons.wikimedia.org/wiki/File:GRIPPER_WITH_CAMERA.png) · Er Tanish Sharma · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+9. **Function Calling / Tool Use**. [Msl-arm.jpg](https://commons.wikimedia.org/wiki/File:Msl-arm.jpg) · NASA · Public domain
+10. **Gait**. [Spot by Boston Dynamics.jpg](https://commons.wikimedia.org/wiki/File:Spot_by_Boston_Dynamics.jpg) · Jonte · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+11. **Human-Robot Interaction (HRI)**. [Robot Pepper.jpg](https://commons.wikimedia.org/wiki/File:Robot_Pepper.jpg) · Elekes Andor · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+12. **Inertial Measurement Unit (IMU)**. [IvenSense 3-Axis-Gyro-Accelerometer-IC MPU-6050 10937-01.jpg](https://commons.wikimedia.org/wiki/File:IvenSense_3-Axis-Gyro-Accelerometer-IC_MPU-6050_10937-01.jpg) · SparkFun · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+13. **Kinematics**. [Industrial robot.jpg](https://commons.wikimedia.org/wiki/File:Industrial_robot.jpg) · Original: Jo Teichmann, Augsburg, Germany (KUKA Roboter GmbH) – Derivative work: Tony Wills · Public domain
+14. **Large Language Model (LLM)**. [Chatgpt-screenshot.png](https://commons.wikimedia.org/wiki/File:Chatgpt-screenshot.png) · ChatGPT, by OpenAI. · Public domain
+15. **LiDAR**. [Velodyne High-Def LIDAR.jpg](https://commons.wikimedia.org/wiki/File:Velodyne_High-Def_LIDAR.jpg) · Steve Jurvetson · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+16. **Localization**. [Apriltag.jpg](https://commons.wikimedia.org/wiki/File:Apriltag.jpg) · TimoGNR · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+17. **Machine Learning in Robotics**. [Uses of artificial intelligence in the garbage bin and waste robotic sorting.webp](https://commons.wikimedia.org/wiki/File:Uses_of_artificial_intelligence_in_the_garbage_bin_and_waste_robotic_sorting.webp) · Bingbing Fang, Jiacheng Yu, Zhonghao Chen, Ahmed I. Osman, Mohamed Farghali, Ikko Ihara, Essam H. Hamza, David W. Rooney & Pow-Seng Yap · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+18. **Motion Planning**. [Task-and-motion-planning.svg](https://commons.wikimedia.org/wiki/File:Task-and-motion-planning.svg) · FrankSchroeder11 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+19. **Multimodal AI**. [Nao humanoid robot.jpg](https://commons.wikimedia.org/wiki/File:Nao_humanoid_robot.jpg) · Jiuguang Wang · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+20. **Pathfinding**. [AstarExampleEn.gif](https://commons.wikimedia.org/wiki/File:AstarExampleEn.gif) · CountingPine · [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+21. **Perception**. [Navigation Camera Sol 4959 of the MER-B Opportunity rover on Mars.jpg](https://commons.wikimedia.org/wiki/File:Navigation_Camera_Sol_4959_of_the_MER-B_Opportunity_rover_on_Mars.jpg) · NASA/JPL-Caltech · Public domain
+22. **Reinforcement Learning**. [ANYbotics robot dog ANYmal.jpg](https://commons.wikimedia.org/wiki/File:ANYbotics_robot_dog_ANYmal.jpg) · ANYbotics · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+23. **Robot Operating System (ROS)**. [TurtleBot3 Burger.jpg](https://commons.wikimedia.org/wiki/File:TurtleBot3_Burger.jpg) · Kuscu0 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+24. **Sensor Fusion**. [Waymo Jaguar I-Pace - Roof Sensor Closeup.jpg](https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_-_Roof_Sensor_Closeup.jpg) · 9yz · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+25. **Servo Motor**. [Tower Pro SG90 micro servo motor.jpg](https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg) · Suyash Dwivedi · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+26. **SLAM (Simultaneous Localization and Mapping)**. [Robotic map topological SLAM localiztion.png](https://commons.wikimedia.org/wiki/File:Robotic_map_topological_SLAM_localiztion.png) · F. Fernando · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)

@@ -15,9 +15,9 @@
       <a href="#top" class="brand"><span class="monogram" aria-hidden="true">MB</span> Mary Balemba</a>
       <nav aria-label="Main navigation">
         <a href="#coursework">Coursework</a>
-        <a href="#labs">Lab journal</a>
-        <a href="#pidog">PiDog</a>
-        <a href="#reflection">Reflection</a>
+        <a href="lab-journal.html">Lab journal</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="lab-journal.html#reflection">Reflection</a>
       </nav>
     </div>
   </header>
@@ -29,7 +29,7 @@
           <h1 id="portfolio-title">Robotics<br>portfolio<span>.</span></h1>
           <p class="hero-course">Robotic Operating &amp; Autonomous Systems &amp; Platforms</p>
           <p class="hero-description">I worked with a Raspberry Pi-powered PiDog to understand how a robot senses its surroundings, chooses an action, and moves.</p>
-          <a class="button" href="#labs">Explore the lab journal <span class="arrow arrow-down" aria-hidden="true"></span></a>
+          <a class="button" href="lab-journal.html">Explore the lab journal <span class="arrow arrow-down" aria-hidden="true"></span></a>
         </div>
         <figure class="hero-figure">
           <img src="pidog-platform.webp" width="1450" height="967" alt="Illustration of a four-legged educational robot with an exposed controller and front-mounted distance sensor.">
@@ -52,8 +52,8 @@
         <article class="work-card">
           <p class="label">Assignment 1</p>
           <h3>Robotics glossary</h3>
-          <p>I put together 26 terms with definitions, examples, and simple diagrams. Gait, kinematics, and feedback helped me connect the vocabulary to how the robot actually moves.</p>
-          <a class="text-link" href="robotics-glossary.pdf">Read the glossary <span class="arrow arrow-external" aria-hidden="true"></span><span class="visually-hidden"> (PDF)</span></a>
+          <p>I put together 26 terms with definitions, examples, and credited images. Gait, kinematics, and feedback helped me connect the vocabulary to how the robot actually moves.</p>
+          <a class="text-link" href="glossary.html">Browse the illustrated glossary <span class="arrow arrow-external" aria-hidden="true"></span></a>
         </article>
         <article class="work-card">
           <p class="label">Sensor one-pager</p>
@@ -67,60 +67,6 @@
           <p>I explained what the board does in a PiDog V2, from camera input and Python processing to the Robot HAT and servos. I also looked at power, heat, and kit compatibility.</p>
           <a class="text-link" href="#hardware">View the hardware notes <span class="arrow arrow-down" aria-hidden="true"></span></a>
         </article>
-      </div>
-    </section>
-
-    <section class="lab-section" id="labs" aria-labelledby="labs-title">
-      <div class="section shell lab-grid">
-        <div class="lab-intro">
-          <h2 id="labs-title">Lab journal</h2>
-          <p>I started with setup and basic moves, then used later labs to work through sensing, remote control, and navigation.</p>
-          <p class="verified"><strong>Confirmed group practice</strong><br>Software setup, sound playback, and basic actions.</p>
-        </div>
-        <div class="lab-list">
-          <details open>
-            <summary><span class="lab-code">Lab 1</span><span>Hardware and software setup</span></summary>
-            <div class="lab-content">
-              <p>I helped prepare the Raspberry Pi OS image and set up the <code>robot-hat</code> and <code>pidog</code> software. Our group verified that the installation worked and got sound from the robot.</p>
-              <p><strong>What I took away.</strong> Testing one part at a time made it easier to work out whether an issue came from the operating system, a library, or the hardware.</p>
-            </div>
-          </details>
-          <details>
-            <summary><span class="lab-code">Lab 3</span><span>Motion and action control</span></summary>
-            <div class="lab-content">
-              <p>We practiced waking PiDog up, sitting, standing, moving its tail, and trying basic motions. I learned to watch how each action finished before starting the next one.</p>
-              <p><strong>What I took away.</strong> Servo position, the order of actions, and timing all affect whether the robot moves smoothly.</p>
-            </div>
-          </details>
-          <details>
-            <summary><span class="lab-code">Lab 4</span><span>Sensors, lights, and the interactive shell</span></summary>
-            <div class="lab-content">
-              <p>I worked through how Python shell commands let me inspect sensor input and try LED or sound feedback one piece at a time. The sensor assignment helped me connect each reading to a useful robot response.</p>
-              <p><strong>What I took away.</strong> A light or tone can show that a reading triggered a decision before the robot moves.</p>
-            </div>
-          </details>
-          <details>
-            <summary><span class="lab-code">Lab 5</span><span>Sensor-driven behavior and remote control, part 1</span></summary>
-            <div class="lab-content">
-              <p>I worked through a rule where PiDog checks its distance sensor repeatedly and stops when an obstacle is within a selected range. For remote control, I mapped commands to clear actions and kept a stop command available.</p>
-              <p><strong>What I took away.</strong> I would check readings on both sides of the cutoff and at the boundary before relying on the rule.</p>
-            </div>
-          </details>
-          <details>
-            <summary><span class="lab-code">Lab 6</span><span>Remote control, part 2 · Web apps</span></summary>
-            <div class="lab-content">
-              <p>I studied how a browser control could send a command over Wi-Fi, how the robot would handle it, and how the page could show what happened. I planned to check each control individually before combining it with sensor rules.</p>
-              <p><strong>What I took away.</strong> A useful control page should make stop easy to reach and give clear feedback when the connection drops.</p>
-            </div>
-          </details>
-          <details>
-            <summary><span class="lab-code">Lab 10</span><span>Autonomous navigation and multi-sensor fusion</span></summary>
-            <div class="lab-content">
-              <p>I worked through a navigation design that uses ultrasonic distance to check the path, camera input to interpret the scene, and IMU readings to check orientation. The design calls for stopping when a needed reading is missing or the inputs disagree.</p>
-              <p><strong>What I took away.</strong> Testing an open path, a nearby obstacle, and a bad sensor reading would help show where the robot can make a reliable decision.</p>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
 
@@ -153,27 +99,6 @@
       <p class="safety-note"><strong>Safety checks.</strong> Use a clear test area, keep hands away from moving joints, and stop on invalid readings or unstable motion. A remote stop and a visible indicator make the behavior easier to supervise.</p>
     </section>
 
-    <section class="section shell" id="reflection" aria-labelledby="reflection-title">
-      <div class="section-head">
-        <h2 id="reflection-title">My contribution</h2>
-        <p>Individual reflection on the work I did with Group Three.</p>
-      </div>
-      <div class="reflection-grid">
-        <article class="reflection-main">
-          <h3>What I did with the group</h3>
-          <p>I worked with Kim and Camila on setup and practice. I helped get the software installed, tested the speaker, and practiced the wake, sit, stand, and tail actions with the group. These checks let us see what worked on the robot before we tried more complicated behaviors.</p>
-          <p>The biggest lesson for me was how much the small checks matter. A sound test gave us a clear response. A movement test showed whether the command timing and servo positions made sense. That same approach helped me think about how I would test a camera, a distance reading, or a remote command.</p>
-        </article>
-        <aside class="reflection-next" aria-labelledby="integration-title">
-          <h3 id="integration-title">Integration plans</h3>
-          <ul>
-            <li><strong>Face detection.</strong> Pair the camera and head servo so PiDog can orient toward a detected face, then test greeting and following separately.</li>
-            <li><strong>Ollama.</strong> Explore voice requests mapped to approved PiDog commands, with a stop option kept outside the model.</li>
-            <li><strong>Finals preparation.</strong> Our group planned to pair with another team for the final work.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-content">
