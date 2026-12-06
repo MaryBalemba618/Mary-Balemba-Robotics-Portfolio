@@ -1,13 +1,13 @@
 # Runnable interface example
 
-Python 3.10+, standard library only. No installation or robot needed. From the handoff folder:
+Python 3.10+, standard library only. No installation or robot needed. From the repository’s `final-lab` folder:
 
 ```sh
-python3 example/demo.py
-python3 example/demo.py --scenario blocked
-python3 example/demo.py --scenario not-found
-python3 example/demo.py --scenario disconnect
-python3 -m unittest discover -s example -p 'test_*.py' -v
+python3 demo.py
+python3 demo.py --scenario blocked
+python3 demo.py --scenario not-found
+python3 demo.py --scenario disconnect
+python3 -m unittest discover -s . -p 'test_*.py' -v
 ```
 
 Both dog tasks use a real loopback TCP connection and the same frame format. Sensors, movements, dance and music are deterministic placeholders. Normal finishes both peers; failure scenarios stop both and do not dance. A zero exit status means the selected scenario produced its expected outcome.
