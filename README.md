@@ -10,7 +10,7 @@ This is my individual portfolio for the course. I used the SunFounder PiDog to c
 Open [index.html](index.html) in a browser after downloading the repository.
 
 - [Portfolio home](index.html) · coursework and Raspberry Pi 5 hardware
-- [Lab journal and reflection](lab-journal.html) · six labs and my Group Three contributions
+- [Lab journal and reflection](lab-journal.html) · six labs, build photos, a silent video, and my Group Three contributions
 - [Illustrated glossary](glossary.html) · 26 terms with examples and credited photographs, screenshots, or published diagrams
 - [Image credits](IMAGE_CREDITS.md) · image sources and reuse terms
 
@@ -37,7 +37,7 @@ Open [index.html](index.html) in a browser after downloading the repository.
 
 I helped set up the PiDog software, tested speaker output, and practiced the robot's basic movements with the group. Those separate tests gave us a way to track down problems. I treated camera-based greeting and following, voice requests with Ollama, and autonomous navigation as designs that need individual tests before I could call them finished. Our group planned to pair with another team during finals.
 
-The robot image on the site is a platform illustration. The linked coursework PDFs and the lab journal document my work.
+The [build photo sequence and silent demo](lab-journal.html#lab-media) show our PiDog in the classroom. The [Raspberry Pi 5 group report](raspberry-pi-5-group-report.pdf) is credited to Kim Nguyen, Mary Balemba, and Camilla Ferreira.
 
 ## References
 
