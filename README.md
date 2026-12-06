@@ -37,6 +37,12 @@ Open [index.html](index.html) in a browser after downloading the repository.
 
 [Group Three midterm report (Word)](group-3-midterm-report.docx) documents our Python practice with standing, sitting, lying down, barking, tail wagging, and PiDog’s built-in face-tracking and patrol routines.
 
+## Two-group final lab
+
+- [Course walkthrough](lab-journal.html#course-process) · the process from PiDog assembly through Lab 10
+- [Final lab](lab-journal.html#final-demo) · the two-robot command sequence and simulation results
+- [Final lab handoff (ZIP)](pidog-final-lab-handoff.zip) · overview, roles, interface contract, test plan, validation notes, and runnable Python example
+
 ## My part in the group work
 
 I helped set up the PiDog software, tested speaker output, and practiced the robot's basic movements with the group. Those separate tests gave us a way to track down problems. I treated camera-based greeting and following, voice requests with Ollama, and autonomous navigation as designs that need individual tests before I could call them finished. Our group planned to pair with another team during finals.

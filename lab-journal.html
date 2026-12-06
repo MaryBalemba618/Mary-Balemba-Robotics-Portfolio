@@ -6,42 +6,42 @@
           <p class="verified"><strong>Confirmed group practice</strong><br>Software setup, sound playback, and basic actions.</p>
         </div>
         <div class="lab-list">
-          <details open>
+          <details id="lab-1" open>
             <summary><span class="lab-code">Lab 1</span><span>Hardware and software setup</span></summary>
             <div class="lab-content">
               <p>I helped prepare the Raspberry Pi OS image and set up the <code>robot-hat</code> and <code>pidog</code> software. Our group verified that the installation worked and got sound from the robot.</p>
               <p><strong>What I took away.</strong> Testing one part at a time made it easier to work out whether an issue came from the operating system, a library, or the hardware.</p>
             </div>
           </details>
-          <details>
+          <details id="lab-3">
             <summary><span class="lab-code">Lab 3</span><span>Motion and action control</span></summary>
             <div class="lab-content">
               <p>We practiced waking PiDog up, sitting, standing, moving its tail, and trying basic motions. I learned to watch how each action finished before starting the next one.</p>
               <p><strong>What I took away.</strong> Servo position, the order of actions, and timing all affect whether the robot moves smoothly.</p>
             </div>
           </details>
-          <details>
+          <details id="lab-4">
             <summary><span class="lab-code">Lab 4</span><span>Sensors, lights, and the interactive shell</span></summary>
             <div class="lab-content">
               <p>I worked through how Python shell commands let me inspect sensor input and try LED or sound feedback one piece at a time. The sensor assignment helped me connect each reading to a useful robot response.</p>
               <p><strong>What I took away.</strong> A light or tone can show that a reading triggered a decision before the robot moves.</p>
             </div>
           </details>
-          <details>
+          <details id="lab-5">
             <summary><span class="lab-code">Lab 5</span><span>Sensor-driven behavior and remote control, part 1</span></summary>
             <div class="lab-content">
               <p>I worked through a rule where PiDog checks its distance sensor repeatedly and stops when an obstacle is within a selected range. For remote control, I mapped commands to clear actions and kept a stop command available.</p>
               <p><strong>What I took away.</strong> I would check readings on both sides of the cutoff and at the boundary before relying on the rule.</p>
             </div>
           </details>
-          <details>
+          <details id="lab-6">
             <summary><span class="lab-code">Lab 6</span><span>Remote control, part 2 · Web apps</span></summary>
             <div class="lab-content">
               <p>I studied how a browser control could send a command over Wi-Fi, how the robot would handle it, and how the page could show what happened. I planned to check each control individually before combining it with sensor rules.</p>
               <p><strong>What I took away.</strong> A useful control page should make stop easy to reach and give clear feedback when the connection drops.</p>
             </div>
           </details>
-          <details>
+          <details id="lab-10">
             <summary><span class="lab-code">Lab 10</span><span>Autonomous navigation and multi-sensor fusion</span></summary>
             <div class="lab-content">
               <p>I worked through a navigation design that uses ultrasonic distance to check the path, camera input to interpret the scene, and IMU readings to check orientation. The design calls for stopping when a needed reading is missing or the inputs disagree.</p>
@@ -74,6 +74,24 @@
           <a href="pidog-lab-demo-muted.mp4">Download the silent lab recording</a>
         </video>
       </div>
+    </section>
+    <section class="section shell" id="course-process" aria-labelledby="course-process-title">
+      <div class="section-head"><h2 id="course-process-title">Course walkthrough</h2><p>How I went from assembling PiDog to testing how two robots could respond to one another.</p></div>
+      <ol>
+        <li><a href="#lab-1">Lab 1 · Assemble and set up.</a> Fit the chassis and servos, route the wiring, prepare Raspberry Pi OS, and check sound as a first output.</li>
+        <li><a href="#lab-3">Lab 3 · Test one action at a time.</a> Run wake, stand, sit, and tail movement commands. Watch the robot settle before starting the next command.</li>
+        <li><a href="#lab-4">Lab 4 · Connect signals to responses.</a> Use the Python shell to inspect sensor readings and connect a reading to light or sound feedback.</li>
+        <li><a href="#lab-5">Lab 5 · Add sensor rules.</a> Use repeated distance readings to decide when to stop. Check values near the cutoff and include a remote stop command.</li>
+        <li><a href="#lab-6">Lab 6 · Connect a web control.</a> Follow a command from the interface over Wi-Fi to the robot, then use feedback to check whether the action ran.</li>
+        <li><a href="#lab-10">Lab 10 · Plan a response using several sensors.</a> Use distance, camera, and orientation readings together. Stop and reassess when a needed reading is missing or the readings disagree.</li>
+      </ol>
+      <p><a href="https://youtu.be/nF2B75uMxYI">SunFounder PiDog V2 assembly tutorial</a> · <a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/play_with_python.html">PiDog Python examples</a> · <a href="https://docs.sunfounder.com/projects/pidog/en/latest/python/py_12_app_control.html">Remote control reference</a></p>
+    </section>
+    <section class="section shell" id="final-demo" aria-labelledby="final-demo-title">
+      <div class="section-head"><h2 id="final-demo-title">Two-group final lab</h2><p>Two PiDog robots respond to commands and coordinate an encounter.</p></div>
+      <p>In the handoff design, Robot A connects and listens. Robot B barks, A uses sound direction to orient, and the camera checks for the partner’s color marker. Distance readings guide short approach steps. Once both robots confirm readiness, they coordinate the dance and only Robot B plays music.</p>
+      <p>The included Python example uses simulated vision, sound, and movement with a local TCP connection. All nine automated tests passed. The normal scenario finished and the blocked, missing-target, and disconnect scenarios stopped. These results cover the software example. The handoff also includes the classroom plan for testing the physical robots.</p>
+      <p><a class="text-link" href="pidog-final-lab-handoff.zip">Download the final lab handoff and Python example (ZIP)</a></p>
     </section>
     <section class="section shell" id="reflection" aria-labelledby="reflection-title">
       <div class="section-head">
